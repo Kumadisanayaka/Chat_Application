@@ -1,13 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package chatApplication;
 
-/**
- *
- * @author User
- */
 public class AddSender extends javax.swing.JFrame {
 
 private ChatController chatController;
@@ -78,10 +70,11 @@ private ChatController chatController;
 
     private void senderNametxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_senderNametxtActionPerformed
          String name = senderNametxt.getText();
-         chatController.setName(name);
          ChatWindow chatWindow = new ChatWindow(chatController);
          chatController.addChatWindow(chatWindow);
+         chatController.setName(chatWindow,name);
          chatWindow.setVisible(true);
+         dispose();
     }//GEN-LAST:event_senderNametxtActionPerformed
 
     /**
