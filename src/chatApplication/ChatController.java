@@ -1,14 +1,12 @@
-
 package chatApplication;
 
 import java.util.ArrayList;
 
 public class ChatController extends NameSetObserve{
     @Override
-    public void setName(String name){
-        for(ChatWindow chatWindow : chatWindowList){
+    public void setName(ChatWindow chatWindow,String name){
             chatWindow.setSenderName(name);
-        }
+        
     }
     private ArrayList<ChatWindow>chatWindowList=new ArrayList<>();
     public void addChatWindow(ChatWindow chatWindow){
