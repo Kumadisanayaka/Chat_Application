@@ -1,13 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package chatApplication;
 
-/**
- *
- * @author User
- */
 public class ChatWindow extends javax.swing.JFrame {
 
   private ChatController chatController;
@@ -15,9 +7,10 @@ public class ChatWindow extends javax.swing.JFrame {
     public ChatWindow(ChatController chatController) {
         this.chatController = chatController;
         initComponents();
+      
     }
     public void setMessege(String name, String messege){
-        displayArea.append(name+":"+messege);
+        displayArea.append(name+":"+messege+"\n");
     }
     public void setSenderName(String name){
         Namelbl.setText(name);
@@ -65,21 +58,18 @@ public class ChatWindow extends javax.swing.JFrame {
             headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, headerPanelLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(Namelbl, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(135, 135, 135)
+                .addComponent(Namelbl, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(110, 110, 110)
                 .addComponent(addNewSenderbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(16, 16, 16))
         );
         headerPanelLayout.setVerticalGroup(
             headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(headerPanelLayout.createSequentialGroup()
-                .addGroup(headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(headerPanelLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(addNewSenderbtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, headerPanelLayout.createSequentialGroup()
-                        .addGap(15, 15, 15)
-                        .addComponent(Namelbl)))
+                .addContainerGap()
+                .addGroup(headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(addNewSenderbtn, javax.swing.GroupLayout.DEFAULT_SIZE, 41, Short.MAX_VALUE)
+                    .addComponent(Namelbl))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -88,6 +78,11 @@ public class ChatWindow extends javax.swing.JFrame {
         jScrollPane1.setViewportView(displayArea);
 
         sendbtn.setText("send>");
+        sendbtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                sendbtnActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -100,7 +95,7 @@ public class ChatWindow extends javax.swing.JFrame {
                     .addComponent(jScrollPane1)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(sendtxt, javax.swing.GroupLayout.PREFERRED_SIZE, 402, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE)
                         .addComponent(sendbtn)))
                 .addContainerGap())
         );
@@ -124,6 +119,11 @@ public class ChatWindow extends javax.swing.JFrame {
         new AddSender(chatController).setVisible(true);
     }//GEN-LAST:event_addNewSenderbtnActionPerformed
 
+    private void sendbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sendbtnActionPerformed
+        chatController.sendMessege(Namelbl.getText(),sendtxt.getText());
+        sendtxt.setText("");
+    }//GEN-LAST:event_sendbtnActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -134,7 +134,7 @@ public class ChatWindow extends javax.swing.JFrame {
      chatWindow.setVisible(true);
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                //new ChatWindow().setVisible(true);
+                
             }
         });
     }
